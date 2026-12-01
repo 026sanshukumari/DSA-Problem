@@ -1,11 +1,22 @@
 class Solution {
     public int largestRectangleArea(int[] heights) {
-        int maxArea = 0;
-        int nsl[] = new int[heights.length];
-        int nsr[] = new int[heights.length];
-        int n = heights.length;
         Stack<Integer> s = new Stack<>();
-        //next smallest right
+        int n = heights.length; 
+
+        int[] nsl = new int[n];
+        int[] nsr = new int[n];
+        for(int i=0; i<n; i++){
+            while(!s.isEmpty() && heights[s.peek()] >= heights[i]){
+                s.pop();
+            }
+            if(s.isEmpty()){
+                nsl[i] = -1;
+            }else{
+                nsl[i] = s.peek();
+            }
+            s.push(i);
+        }
+        s.clear();
         for(int i=n-1; i>=0; i--){
             while(!s.isEmpty() && heights[s.peek()] >= heights[i]){
                 s.pop();
@@ -17,24 +28,11 @@ class Solution {
             }
             s.push(i);
         }
-        //next Smallest 
-        s = new Stack<>();
-        for(int i=0; i< n; i++){
-            while(!s.isEmpty() && heights[s.peek()] >= heights[i]){
-                s.pop();
-            }
-            if(s.isEmpty()){
-                nsl[i] = -1;
-            }else{
-                nsl[i] = s.peek();
-            }
-            s.push(i);
-        }
-        for(int i=0; i<heights.length; i++){
-            int height = heights[i];
+        int maxArea = 0;
+        for(int i=0; i<n; i++){
             int width = nsr[i] - nsl[i] - 1;
-            int currArea = height * width;
-            maxArea = Math.max(currArea, maxArea);
+            int area = heights[i] * width;
+            maxArea = Math.max(maxArea, area);
         }
         return maxArea;
     }
