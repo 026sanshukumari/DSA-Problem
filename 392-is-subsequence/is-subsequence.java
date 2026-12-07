@@ -1,18 +1,14 @@
 class Solution {
     public boolean isSubsequence(String s, String t) {
-        if (s.isEmpty()) return true;
-        int sPointer = 0;
-        int tPointer = 0;
-        while (tPointer < t.length()) {
-            if (s.charAt(sPointer) == t.charAt(tPointer)) {
-                sPointer++;
+        if(s.isEmpty()) return true;
+        int i = 0;
+        int j = 0;
+        while(j < t.length() && i < s.length()){
+            if(s.charAt(i) == t.charAt(j)){
+                i++;
             }
-            if (sPointer == s.length()) {
-                return true;
-            }
-            tPointer++;
+            j++;
         }
-        
-        return false;
+        return i == s.length();
     }
 }
